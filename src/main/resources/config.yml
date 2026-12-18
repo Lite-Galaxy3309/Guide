@@ -1,0 +1,626 @@
+# ============================================================
+#  Guide - 便民菜单
+#  Paper 1.20.1
+#
+#  /guide bell  领取一枚带特殊 NBT 的铃铛,手持右键即可打开便民菜单。
+#  修改配置后执行 /guide reload 立即生效(部分设置需重进游戏)。
+# ============================================================
+
+settings:
+  # 铃铛归属绑定的"特殊 NBT"键名(命名空间键)。
+  # 铃铛物品上会写入该键,值为领取者的 UUID;换名字后请重新发放铃铛。
+  bell-key: "guide:menu_bell"
+  # 铃铛绑定的等级标记,值固定为下面这个字符串。
+  # 用于区分本插件的铃铛和其他插件的铃铛。
+  bell-tag: "bianmin-menu-v1"
+
+  # 加入服务器时,如果背包/末影箱里没有铃铛,是否自动补发一枚
+  auto-give-on-join: true
+  # 自动补发前延迟的 tick 数(避免和登录流程抢时序)
+  auto-give-delay-ticks: 20
+
+  # 死亡时是否保留铃铛(不掉落)
+  # true  -> 死亡时把铃铛从掉落物里剔除,并在重生后补发
+  # false -> 铃铛会正常掉落,但别人捡到也用不了(已绑定 UUID)
+  keep-on-death: true
+
+  # 是否禁止把铃铛放进箱子/展示框等容器(防止被顺走)
+  protect-from-containers: true
+
+  # 领到铃铛时是否播放音效
+  play-sounds: true
+
+  # 是否允许使用"没有绑定归属"的同款铃铛(正常流程下铃铛一定会绑定,基本用不到)
+  allow-others-bell: false
+
+  # 打开菜单时是否在聊天栏发送坐标提示
+  announce-coords: false
+
+# ============================================================
+#  铃铛物品外观
+# ============================================================
+bell:
+  # 物品显示名
+  name: "&6便民铃铛"
+  # 物品说明(每行一条)
+  lore:
+    - "&7手持此铃铛 &f右键 &7即可打开便民菜单。"
+    - "&7铃铛已与你绑定,别人捡到也用不了。"
+    - ""
+    - "&8· 服务器信息"
+    - "&8· 合成配方查询"
+    - "&8· 个人坐标与信息"
+    - "&8· 传送 / 我的家园"
+
+# ============================================================
+#  便民菜单
+# ============================================================
+gui:
+  # 菜单总开关
+  enabled: true
+  # 菜单标题
+  title: "&8便民菜单"
+
+  # 菜单里各功能按钮的图标(Bukkit Material 名称)
+  icons:
+    profile: PLAYER_HEAD
+    coords: COMPASS
+    server: KNOWLEDGE_BOOK
+    recipes: CRAFTING_TABLE
+    knowledge: BOOKSHELF
+    tutorial: LECTERN
+    admin: COMMAND_BLOCK
+    bell: BELL
+    help: PAPER
+    close: BARRIER
+    filler: GRAY_STAINED_GLASS_PANE
+    # 传送菜单(集成 SimpleTpa)
+    tpa: ENDER_PEARL
+    tpahere: ENDER_EYE
+    tpahereall: BEACON
+    tpa-request: BELL
+    tpa-back: COMPASS
+    tpa-setting: LEVER
+    tpa-ignore: IRON_DOOR
+    # 家园菜单(集成 SimpleHomes)
+    homes: RED_BED
+    homes-set: WHITE_BED
+    # 结构定位菜单(集成 StructureLocator)
+    locator: COMPASS
+    # 经验商店入口
+    shop: EMERALD
+    # 清理与性能菜单(集成 EntityCleaner)
+    cleaner: NETHER_STAR
+    cleaner-tps: CLOCK
+    cleaner-mspt: REPEATER
+    cleaner-memory: PAPER
+    cleaner-chunks: GRASS_BLOCK
+    cleaner-entities: ZOMBIE_HEAD
+    cleaner-players: PLAYER_HEAD
+    cleaner-optimize: NETHER_STAR
+    cleaner-release: SLIME_BALL
+    cleaner-preview: SPYGLASS
+    cleaner-report: BOOK
+    cleaner-categories: CHEST
+    cleaner-detail: COMPARATOR
+    cleaner-reload: HOPPER
+    # 通用
+    back: ARROW
+    refresh: SUNFLOWER
+
+  # 集成开关:对应插件未安装时,按钮会自动置灰并提示
+  #
+  # ServerInfo 的箱子菜单受它自己的权限控制:
+  #   serverinfo.gui      -> 打开总览/世界/玩家/插件等页面
+  #   serverinfo.hardware -> TPS/内存/硬件/磁盘页面
+  # 因此只有管理员(OP)能真正看到完整内容,普通玩家点了会被告知无权限。
+  # require-op-for-serverinfo: true 时,普通玩家在便民菜单里连按钮都看不到。
+  require-op-for-serverinfo: true
+
+  # 点击按钮时是否播放音效
+  play-sounds: true
+
+# ============================================================
+#  传送菜单(集成 SimpleTpa)
+#
+#  SimpleTpa 只有指令、没有箱子菜单,所以界面由 Guide 自己画,
+#  但所有动作都派发它的原指令(冷却/权限/屏蔽仍归它管)。
+#  未安装 SimpleTpa 时,菜单里的传送按钮会自动置灰。
+# ============================================================
+tpa:
+  title: "&8传送 · SimpleTpa"
+  pick-title: "&8传送 · 选择目标"
+  pick-here-title: "&8传送 · 请谁过来"
+  request-title: "&8传送 · 待处理请求"
+  setting-title: "&8传送 · 设置"
+  ignore-title: "&8传送 · 屏蔽名单"
+
+# ============================================================
+#  家园菜单(集成 SimpleHomes)
+#
+#  同样由 Guide 画界面,家园数据读 SimpleHomes 的缓存,
+#  传送/设置/删除派发它的指令(家园上限与安全检测仍然生效)。
+# ============================================================
+homes:
+  title: "&8我的家园 · SimpleHomes"
+
+# ============================================================
+#  清理与性能菜单(集成 EntityCleaner)
+#
+#  EntityCleaner 也是纯指令插件,界面由 Guide 画:
+#    · 上半部分显示 TPS / MSPT / 内存 / 区块 / 实体 / 在线人数
+#    · 中间是立即优化与各类清理按钮
+#    · 下半部分是自动清理、自动优化开关
+#  所有动作都转发给 /cleaner,权限与冷却仍由 EntityCleaner 判定。
+#  性能数据通过反射读 EntityCleaner 的 PerformanceMonitor,
+#  老版本没有这个类时菜单会提示升级,不会报错。
+# ============================================================
+cleaner:
+  title: "&8服务器清理与性能"
+
+# ============================================================
+#  知识分区
+#
+#  分两个大类:
+#    游戏知识 —— Minecraft 攻略 / 蔚蓝档案资料
+#    现实知识 —— 元素周期表 / 数学 / 地理 / 世界历史
+# ---------- 多语言 ----------
+# zh_cn      = 只显示中文
+# en_us      = 只显示英文(缺翻译自动回退中文)
+# bilingual  = 同时显示,格式 "English / 中文"
+# 玩家可以用 /guide lang <zh|en|both> 单独切换,选择存在 player-lang.yml。
+language:
+  default: bilingual
+
+# ---------- 便携道具 ----------
+# 便携工作台 / 垃圾桶 / 便携末影箱 / 小中大特大背包,统一用「玩家头颅」当载体,
+# 右键空气或方块都能打开。配方后续再加,先用 /guide portable 发放。
+portable:
+  enabled: true
+  # 是否注册合成配方(垃圾桶 / 便携工作台 / 便携末影箱)
+  recipes-enabled: true
+  # 第一次打开背包时,先要求玩家在聊天栏输入背包名字(防止几个背包分不清)
+  backpack-name-required: true
+  # 名字最大长度(会先去掉颜色码和尖括号)
+  backpack-name-max-length: 24
+
+# ---------- 配方解锁 ----------
+# Guide 管理的每个配方都要先在「物品解锁区」花经验等级买断,否则合不出成品。
+# 管理员(OP 或 guide.unlock.admin)不受限制。
+recipe-unlock:
+  enabled: true
+  # 每个配方解锁花费的经验等级
+  cost-levels: 30
+  title: '&8物品解锁区'
+
+  names:
+    crafting: '&e便携工作台'
+    trash: '&7垃圾桶'
+    backpack-s: '&6小背包 &7(18 格)'
+    backpack-m: '&6中背包 &7(27 格)'
+    backpack-l: '&6大背包 &7(36 格)'
+    backpack-xl: '&6特大背包 &7(54 格)'
+    ender-chest: '&b便携末影箱'
+
+  titles:
+    crafting: '&8便携工作台'
+    trash: '&8垃圾桶'
+    backpack-s: '&8小背包'
+    backpack-m: '&8中背包'
+    backpack-l: '&8大背包'
+    backpack-xl: '&8特大背包'
+    ender-chest: '&8便携末影箱'
+
+  lore:
+    crafting:
+      - '&7右键空气或方块打开'
+      - '&8直接调用原版工作台'
+    trash:
+      - '&7右键空气或方块打开'
+      - '&8放进去的东西关闭界面即销毁'
+    backpack:
+      - '&7右键空气或方块打开'
+      - '&8内容会永久保存'
+    ender-chest:
+      - '&7右键空气或方块打开'
+      - '&8与原版末影箱共用同一份存储'
+
+  sounds:
+    enabled: true
+    open: ITEM_ARMOR_EQUIP_LEATHER
+    trash-destroy: BLOCK_FIRE_EXTINGUISH
+
+# ---------- 经验商店 ----------
+# 只上架「原版生存能获得」的物品。刷怪蛋、命令方块、屏障、结构方块、
+# 虫蚀方块、强化深板岩、紫水晶母岩、玩家头、龙蛋等一律不进商店。
+#
+# 三层细分:
+#   分类      建筑方块 / 矿物与材料 / 工具与装备 / 食物与酿造 / 红石与机械 / 其他
+#   使用途径  建筑 / 装饰 / 材料 / 挖掘 / 战斗 / 穿戴 / 食用 / 酿造 / 红石 / 杂项
+#   稀有度    1~8 档,决定价格、一次给几个、解锁所需的时长与分数
+shop:
+  title: "&8经验商店 · 分类"
+  list-title: "&8经验商店 · {category}"
+
+  # 每成交一次,该商品涨价多少百分比(10.0 = 每次 +10%)
+  increase-percent: 10.0
+  # 最多涨到基准价的多少倍(3.0 = 最高三倍)
+  max-multiplier: 3.0
+  # 多少小时后成交量清零、价格回到基准价
+  reset-hours: 24
+
+  # 管理员(OP 或 guide.shop.admin 权限)在创造模式下免费直接拿
+  admin-creative-free: true  # 管理员在生存模式下价格减半
+  admin-survival-half: true
+
+  # ---------- 使用权限 ----------
+  # 使用商店前必须先买断这个权限(一次性,永久)。0 = 不需要购买。
+  license:
+    levels: 150
+
+  # ---------- 全场涨价 ----------
+  # 该玩家每累计兑换 50 次,所有商品的基准价一起 +1%,封顶 +30%(即 1500 次封顶)。
+  # 与上面的「单品涨价 increase-percent」是叠加的,想把单品涨价关掉就设 0。
+  inflation:
+    # 每多少次兑换算一档
+    purchases-per-step: 50
+    # 每档涨多少百分比
+    per-purchase-percent: 1.0
+    # 总涨幅上限
+    max-percent: 30.0
+
+  # ---------- 每日开放 / 限购 ----------
+  daily:
+    # 每天对外开放的概率(0.0 ~ 1.0)。0.3 = 大约三成天数开放。
+    # 状态跨天自动重掷,存在 shop-data.yml 的 daily.date / daily.open。
+    open-chance: 0.15
+    # 每人每天最多兑换几次:每天在 min~max 之间随机掷一个值。
+    # 不管当天开没开、有没有付费解锁,这个上限都生效。max 设 0 = 不限。
+    daily-limit-min: 5
+    daily-limit-max: 10
+    # 当天未开放时,解锁「今天」的访问权的基础价格(连续关闭的第 1 天)。
+    # 只在当天有效,跨天失效;0 = 免费解锁。
+    unlock-cost: 10000
+    # 连续关闭、连续解锁时,每多一天把价格乘以这个系数(建议 1.05 ~ 1.20)。
+    # 1.15 = 每天 +15%,第 n 天 = 10000 × 1.15^n。
+    # 商店真正开放的那天会把连续计数清零,价格回到基础价。
+    unlock-cost-multiplier: 1.15
+    # 解锁费上限,防止复利滚成天文数字。
+    unlock-cost-max: 200000
+
+  # ---------- 每日任务 ----------
+  # 当天把系统派发的三项任务做完,商店就直接对该玩家开放(不用付费解锁)。
+  # 任务目标每天由系统在下面的区间里随机掷一次,当天固定不变,存在 shop-data.yml。
+  # 注意:任务只解锁「进店资格」,商品本身的时长/分数墙不受影响。
+  quests:
+    enabled: true
+    # true = 三项全做完才开放;false = 做完任意一项就开放
+    require-all: true
+
+    # 任务目标区间(每天随机取一个值)
+    mine-blocks-min: 128
+    mine-blocks-max: 512
+    travel-blocks-min: 800
+    travel-blocks-max: 4000
+    kill-mobs-min: 15
+    kill-mobs-max: 60
+
+    # 昨天完成 N 项任务 → 今天每项折扣百分比(默认每项 10%,上限 30%)
+    discount-per-quest: 10.0
+    discount-max-percent: 30.0
+
+    # 今日特供:需要昨天完成几项任务才能买,以及特供的折扣
+    special-requires-quests: 3
+    special-discount-percent: 50.0
+    # 特供池(每天按日期固定抽一个)
+    special-pool:
+      - DIAMOND
+      - ENCHANTED_BOOK
+      - NETHERITE_SCRAP
+      - GOLDEN_APPLE
+      - EXPERIENCE_BOTTLE
+      - ENDER_PEARL
+
+  # ---------- 稀有度档位 ----------
+  # 数组顺序 = 档位 1 ~ 8,index 越大越稀有、越贵、解锁门槛越高。
+  #   price  基准价(经验点)
+  #   amount 一次兑换给几个
+  #   hours  解锁所需游玩时长(小时)
+  #   score  解锁所需「死亡界面分数」
+  # 想把全部商品解锁,要把最高档的门槛也过掉(默认 2000 小时 + 5 万分数)。
+  tiers:
+    - name: "常见"
+      price: 600
+      amount: 8
+      hours: 0
+      score: 0
+    - name: "常见·进阶"
+      price: 1500
+      amount: 4
+      hours: 5
+      score: 50
+    - name: "罕见"
+      price: 3000
+      amount: 2
+      hours: 25
+      score: 300
+    - name: "稀有"
+      price: 5000
+      amount: 1
+      hours: 75
+      score: 1000
+    - name: "稀有·核心"
+      price: 8000
+      amount: 1
+      hours: 200
+      score: 3000
+    - name: "史诗"
+      price: 11000
+      amount: 1
+      hours: 500
+      score: 8000
+    - name: "顶级"
+      price: 13500
+      amount: 1
+      hours: 1000
+      score: 20000
+    - name: "传说"
+      price: 15000
+      amount: 1
+      hours: 2000
+      score: 50000
+
+  # ---------- 衍生品剔除 ----------
+  # 能从别的商品合成出来的东西不单独上架,这样商品数量大约减半。
+  # 想恢复某一类,把对应后缀删掉即可。
+  exclude-suffixes:
+    - _STAIRS
+    - _SLAB
+    - _WALL
+    - _FENCE
+    - _FENCE_GATE
+    - _DOOR
+    - _TRAPDOOR
+    - _BUTTON
+    - _PRESSURE_PLATE
+    - _CARPET
+    - _BANNER
+    - _SIGN
+    - _HANGING_SIGN
+    - _WOOD
+    - _PANE
+    - _PLANKS
+    - _WOOL
+    - _TERRACOTTA
+    - _CONCRETE
+    - _CONCRETE_POWDER
+    - _STAINED_GLASS
+    - _DYE
+    - _BED
+    - _BOAT
+    - _LEAVES
+    - _CORAL_BLOCK
+    - _CORAL_FAN
+    - _CORAL_WALL_FAN
+    - _POTTERY_SHERD
+    - _BRICKS
+  exclude-prefixes:
+    - STRIPPED_
+    - POLISHED_
+    - CUT_
+    - CHISELED_
+    - SMOOTH_
+    - WAXED_
+
+  # ---------- 稀有度表 ----------
+  # 来源:桌面「稀有度排序.txt」。没写在这里的生存物品按常见处理
+  # (方块进第 1 档,非方块进第 2 档)。
+  rarity:
+    # 罕见(3 档)—— 较稀有的战利品或精英怪掉落
+    HEART_OF_THE_SEA: 3
+    ZOMBIE_HEAD: 3
+    SKELETON_SKULL: 3
+    CREEPER_HEAD: 3
+    WITHER_SKELETON_SKULL: 3
+    NETHER_STAR: 3
+    EXPERIENCE_BOTTLE: 3
+    DRAGON_BREATH: 3
+    TOTEM_OF_UNDYING: 3
+    ENCHANTED_BOOK: 3
+    POTION: 3
+    SPLASH_POTION: 3
+    LINGERING_POTION: 3
+    CREEPER_BANNER_PATTERN: 3
+    SKULL_BANNER_PATTERN: 3
+    FLOWER_BANNER_PATTERN: 3
+    MOJANG_BANNER_PATTERN: 3
+    GLOBE_BANNER_PATTERN: 3
+    PIGLIN_BANNER_PATTERN: 3
+
+    # 稀有(4 档)
+    GOLDEN_APPLE: 4
+    MUSIC_DISC_13: 4
+    MUSIC_DISC_CAT: 4
+    MUSIC_DISC_BLOCKS: 4
+    MUSIC_DISC_CHIRP: 4
+    MUSIC_DISC_FAR: 4
+    MUSIC_DISC_MALL: 4
+    MUSIC_DISC_MELLOHI: 4
+    MUSIC_DISC_STAL: 4
+    MUSIC_DISC_STRAD: 4
+    MUSIC_DISC_WARD: 4
+    MUSIC_DISC_11: 4
+    MUSIC_DISC_WAIT: 4
+    MUSIC_DISC_OTHERSIDE: 4
+    MUSIC_DISC_5: 4
+    MUSIC_DISC_PIGSTEP: 4
+    MUSIC_DISC_RELIC: 4
+
+    # 稀有·核心(5 档)—— Boss 掉落或需 Boss 材料合成
+    BEACON: 5
+    CONDUIT: 5
+    END_CRYSTAL: 5
+    TRIDENT: 5
+
+    # 下界合金系列:远古残骸归入稀有(4 档),往上每级更贵
+    ANCIENT_DEBRIS: 4
+    NETHERITE_SCRAP: 4
+    NETHERITE_INGOT: 5
+    NETHERITE_BLOCK: 6
+    NETHERITE_SWORD: 5
+    NETHERITE_PICKAXE: 5
+    NETHERITE_AXE: 5
+    NETHERITE_SHOVEL: 5
+    NETHERITE_HOE: 5
+    NETHERITE_HELMET: 5
+    NETHERITE_CHESTPLATE: 5
+    NETHERITE_LEGGINGS: 5
+    NETHERITE_BOOTS: 5
+
+    # 史诗(6 档)
+    ENCHANTED_GOLDEN_APPLE: 6
+
+    # 顶级 1000h+(7 档)—— 鞘翅 / 下界合金升级模板 / 盔甲纹饰
+    ELYTRA: 7
+    NETHERITE_UPGRADE_SMITHING_TEMPLATE: 7
+    SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE: 7
+    DUNE_ARMOR_TRIM_SMITHING_TEMPLATE: 7
+    COAST_ARMOR_TRIM_SMITHING_TEMPLATE: 7
+    WILD_ARMOR_TRIM_SMITHING_TEMPLATE: 7
+    WARD_ARMOR_TRIM_SMITHING_TEMPLATE: 7
+    EYE_ARMOR_TRIM_SMITHING_TEMPLATE: 7
+    VEX_ARMOR_TRIM_SMITHING_TEMPLATE: 7
+    TIDE_ARMOR_TRIM_SMITHING_TEMPLATE: 7
+    SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE: 7
+    RIB_ARMOR_TRIM_SMITHING_TEMPLATE: 7
+    SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE: 7
+    WAYFINDER_ARMOR_TRIM_SMITHING_TEMPLATE: 7
+    SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE: 7
+    RAISER_ARMOR_TRIM_SMITHING_TEMPLATE: 7
+
+    # 传说 2000h(8 档)—— 最稀有的两枚纹饰
+    SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE: 8
+    HOST_ARMOR_TRIM_SMITHING_TEMPLATE: 8
+
+  # ---------- 游戏史进度门 ----------
+  # 物品按「来源」分组,买之前必须先去过对应维度、并在对应群系待够时间。
+  # 没进过下界就买不到任何下界物品;进过海洋群系还要待够小时数。
+  # 这层和上面的时长/分数墙是「与」的关系,两边都过才解锁。
+  origins:
+    OVERWORLD:
+      dimension: OVERWORLD
+      biome-keyword: ''
+      biome-hours: 0
+    NETHER:
+      dimension: NETHER
+      biome-keyword: NETHER
+      biome-hours: 2
+    END:
+      dimension: THE_END
+      biome-keyword: END
+      biome-hours: 2
+    OCEAN:
+      dimension: OVERWORLD
+      biome-keyword: OCEAN
+      biome-hours: 3
+    DEEP_DARK:
+      dimension: OVERWORLD
+      biome-keyword: DEEP_DARK
+      biome-hours: 1
+
+  # 手动指定某件物品的来源分组(不写就按名字自动判断,一般不用动)
+  origin: {}
+
+# ============================================================
+# ---------- 管理员区域 ----------
+# 只有 guide.admin(默认 OP)能进,可在菜单里实时开关下面这些机制。
+admin:
+  # 管理员区域的箱子标题
+  title: "&8管理员区域"
+
+# ---------- 特殊机制 ----------
+furnace:
+  # 腐肉可以放进熔炉烧成皮革。
+  # 关掉之后 Guide 会注销这条熔炉配方,熔炉重新变回「不接受腐肉」。
+  rotten-flesh-leather: true
+
+# ---------- 使用教程区 ----------
+# 教程正文在 tutorial.yml 里,自带中英两段,这里只管界面标题。
+tutorial:
+  # 教程首页标题
+  title: "&8使用教程"
+  # 分类页标题,{category} 会换成分类名
+  category-title: "&8使用教程 · {category}"
+
+knowledge:
+  # 知识分区首页标题
+  title: "&8知识分区"
+  # 游戏知识首页标题
+  game-title: "&8游戏知识"
+  # 现实知识首页标题
+  reality-title: "&8现实知识"
+  # Minecraft 攻略分区标题
+  minecraft-title: "&8Minecraft 攻略"
+  # 蔚蓝档案资料分区标题
+  bluearchive-title: "&8蔚蓝档案 资料"
+  # 历史分区标题
+  history-title: "&8世界历史"
+  # 数学分区标题
+  math-title: "&8数学公式与题型"
+  # 地理分区标题
+  geography-title: "&8地理知识"
+
+  # 阅读正文时每页显示的行数
+  lines-per-page: 8
+
+  # 聊天栏正文每行最大字符数(中文按 1 个字符算)
+  # 数值越大每行越长,建议 38-46
+  # 注意:数学公式和地理公式是预先按 38 字折好行的,
+  #       这个值只影响历史正文的自动折行。
+  wrap-width: 42
+
+# ============================================================
+#  指令提示文本;& 颜色代码与 &#RRGGBB 十六进制均可用
+# ============================================================
+messages:
+  prefix: "&8[&bGuide&8] &r"
+  no-permission: "&c你没有权限使用该功能。"
+  player-only: "&c该功能只能由玩家使用。"
+  unknown-subcommand: "&c未知子指令 &f{input}&8,输入 &f/guide help &8查看帮助。"
+  reloaded: "&a配置已重新加载。"
+  gui-disabled: "&c便民菜单已在配置中关闭。"
+  player-not-found: "&c找不到玩家 &f{player}&c。"
+
+  bell-given: "&a已获得 &f便民铃铛&a,手持右键即可打开便民菜单。"
+  bell-given-other: "&a已给 &f{player} &a发放了便民铃铛。"
+  bell-received: "&a收到了一枚 &f便民铃铛&a,手持右键即可打开菜单。"
+  bell-exists: "&e你已经有一枚便民铃铛了,不必重复领取。"
+  bell-restored: "&a检测到你的便民铃铛不在身上,已自动补发一枚。"
+  bell-protected: "&c便民铃铛已被绑定,无法放进容器。"
+  bell-belongs-to-other: "&c这枚铃铛不属于你,无法使用。"
+  bell-inventory-full: "&c背包已满,请先腾出空位再领取。"
+
+  coords-header: "&8&m--------&r &b{player} 的位置与信息 &8&m--------"
+  coords-line-world: "&7所在世界 &8» &f{world}"
+  coords-line-xyz: "&7精确坐标 &8» &f{x}&7, &f{y}&7, &f{z}"
+  coords-line-block: "&7所在方块 &8» &f{x}&7, &f{y}&7, &f{z}"
+  coords-line-chunk: "&7区块坐标 &8» &f{x}&7, &f{z}"
+  coords-line-yaw: "&7朝向 &8» &f{facing} &7(偏航 &f{yaw}&7, 俯仰 &f{pitch}&7)"
+  coords-line-distance: "&7距世界出生点 &8» &f{distance} &7格"
+  coords-line-biome: "&7生物群系 &8» &f{biome}"
+  coords-line-footer: "&7提示 &8» &f按 F3 可查看更详细的位置信息"
+  coords-copied: "&a坐标已发送到聊天栏,可点击复制。"
+
+  # 个人信息(菜单内头像物品的说明)
+  profile-uuid: "&7UUID &8» &f{uuid}"
+  profile-group: "&7权限组 &8» &f{group}"
+  profile-health: "&7生命 &8» {health} &7/ &f{max}"
+  profile-food: "&7饱食度 &8» &f{food} &7/ &f20"
+  profile-level: "&7经验等级 &8» &f{level} &7(经验 &f{exp}&7)"
+  profile-gamemode: "&7游戏模式 &8» &f{gamemode}"
+  profile-ping: "&7延迟 &8» {ping} &7ms"
+  profile-balance: "&7游戏币 &8» &f{balance}"
+  profile-playtime: "&7累计在线 &8» &f{playtime}"
+  profile-first-played: "&7首次进入 &8» &f{first}"
+  profile-last-played: "&7上次进入 &8» &f{last}"
+  profile-status: "&7当前状态 &8» &f{status}"

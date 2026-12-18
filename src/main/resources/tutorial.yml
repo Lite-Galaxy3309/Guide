@@ -1,0 +1,1061 @@
+# ============================================================
+#  Guide 使用教程区
+#
+#  结构只写一遍,文本分 zh / en 两段,所以中英双语从第一天起就是完整的。
+#  categories 决定「教程首页」的入口,topics 是每个入口里的条目。
+#  topic 的 lines 会送进聊天栏分页阅读(/guide page 翻页)。
+#
+#  id      : 唯一标识,只用于内部引用,不要翻译
+#  icon    : Bukkit Material 名称
+#  order   : 首页排序,小的在前
+#  colour  : & 颜色代码,教程正文里直接用 &7 / &f / &e 即可
+# ============================================================
+
+categories:
+  - id: basics
+    icon: BELL
+    order: 1
+    zh:
+      name: "入门"
+      summary: "第一次用 Guide 应该先看什么"
+    en:
+      name: "Basics"
+      summary: "What to read first if you are new to Guide"
+
+  - id: info
+    icon: COMPASS
+    order: 2
+    zh:
+      name: "信息与查询"
+      summary: "坐标、个人信息、服务器状态、配方、清理、结构定位"
+    en:
+      name: "Info & Lookup"
+      summary: "Coords, profile, server state, recipes, cleanup, structure locator"
+
+  - id: travel
+    icon: ENDER_PEARL
+    order: 3
+    zh:
+      name: "传送与家园"
+      summary: "找人、让人过来、记录家园"
+    en:
+      name: "Travel & Homes"
+      summary: "Teleport to others, invite them over, save homes"
+
+  - id: shop
+    icon: EMERALD
+    order: 4
+    zh:
+      name: "经验商店"
+      summary: "用经验点兑换原版生存物品的全部规则"
+    en:
+      name: "XP Shop"
+      summary: "Every rule about trading XP for vanilla survival items"
+
+  - id: portable
+    icon: CHEST
+    order: 5
+    zh:
+      name: "便携道具"
+      summary: "便携工作台、垃圾桶、末影箱、四档背包"
+    en:
+      name: "Portable Items"
+      summary: "Portable crafting table, trash can, ender chest and four backpack tiers"
+
+  - id: unlock
+    icon: EXPERIENCE_BOTTLE
+    order: 6
+    zh:
+      name: "配方解锁"
+      summary: "Guide 管理的配方要先花经验解锁"
+    en:
+      name: "Recipe Unlocks"
+      summary: "Recipes managed by Guide must be unlocked with XP first"
+
+  - id: knowledge
+    icon: BOOKSHELF
+    order: 7
+    zh:
+      name: "知识分区"
+      summary: "游戏攻略与现实知识,可在聊天栏逐页阅读"
+    en:
+      name: "Knowledge"
+      summary: "Game guides and real-world knowledge, readable page by page in chat"
+
+  - id: special
+    icon: FURNACE
+    order: 8
+    zh:
+      name: "特殊机制"
+      summary: "腐肉烧皮革、管理员区域"
+    en:
+      name: "Special Mechanics"
+      summary: "Rotten flesh to leather, and the admin area"
+topics:
+  # ---------------------------------------------------------------- 入门
+  - id: bell
+    category: basics
+    icon: BELL
+    zh:
+      title: "便民铃铛"
+      lines:
+        - "&7便民铃铛是打开整个菜单的&f钥匙&7,本身不是消耗品。"
+        - ""
+        - "&e怎么拿到"
+        - "&8· &7第一次进服会自动发一枚。"
+        - "&8· &7丢了不用慌,再进服会自动补发。"
+        - "&8· &7也可以 &f/guide bell &7主动领取,或 &f/guide bell <玩家> &7发给别人。"
+        - ""
+        - "&e怎么用"
+        - "&8· &7拿在手上 &f右键 &7(空气或方块都行)打开便民菜单。"
+        - "&8· &7铃铛与你绑定,别人捡到用不了,也放不进箱子/背包。"
+    en:
+      title: "Guide Bell"
+      lines:
+        - "&7The Guide Bell is the &fkey &7that opens every menu. It is not consumed."
+        - ""
+        - "&eHow to get one"
+        - "&8· &7You receive one automatically the first time you join."
+        - "&8· &7If you lose it, a new one is reissued when you rejoin."
+        - "&8· &7Or claim one with &f/guide bell&7, and give one with &f/guide bell <player>&7."
+        - ""
+        - "&eHow to use it"
+        - "&8· &7Hold it and &fright-click &7(air or a block) to open the Guide menu."
+        - "&8· &7It is bound to you: nobody else can use it, and it cannot be stored."
+
+  - id: menu
+    category: basics
+    icon: BOOKSHELF
+    zh:
+      title: "便民菜单总览"
+      lines:
+        - "&7便民铃铛右键打开的就是便民菜单,一共 &f13 &7个入口。"
+        - ""
+        - "&e第一排(10-16)"
+        - "&8· &b个人信息 &8— &7UUID、权限组、模式、血量、在线时长"
+        - "&8· &b我的坐标 &8— &7实时坐标,点一下发到聊天栏并可复制"
+        - "&8· &b服务器信息 &8— &7集成 ServerInfo"
+        - "&8· &b合成配方查询 &8— &7集成 CraftGuide"
+        - "&8· &b传送 &8— &7集成 SimpleTpa"
+        - "&8· &b我的家园 &8— &7集成 SimpleHomes"
+        - "&8· &b知识分区 &8— &7攻略与现实知识"
+        - ""
+        - "&e第三排(19-24)"
+        - "&8· &b领取铃铛 &8· &b使用帮助 &8· &b清理与性能 &8· &b结构定位"
+        - "&8· &b经验商店 &8· &b物品解锁 &8· &b使用教程"
+        - ""
+        - "&7任何一个入口都有 lore 说明,拿不准就先读一遍。"
+    en:
+      title: "Guide Menu overview"
+      lines:
+        - "&7Right-clicking the Guide Bell opens the Guide menu with &f13 &7entries."
+        - ""
+        - "&eRow one (slots 10-16)"
+        - "&8· &bProfile &8— &7UUID, group, gamemode, health, playtime"
+        - "&8· &bMy Coords &8— &7live coords, click to print and copy"
+        - "&8· &bServer Info &8— &7ServerInfo integration"
+        - "&8· &bCrafting Recipes &8— &7CraftGuide integration"
+        - "&8· &bTeleport &8— &7SimpleTpa integration"
+        - "&8· &bMy Homes &8— &7SimpleHomes integration"
+        - "&8· &bKnowledge &8— &7guides and real-world knowledge"
+        - ""
+        - "&eRow three (slots 19-24)"
+        - "&8· &bClaim Bell &8· &bHelp &8· &bCleanup &8· &bStructure Locator"
+        - "&8· &bXP Shop &8· &bRecipe Unlocks &8· &bTutorial"
+        - ""
+        - "&7Every entry explains itself in its lore, so read before you click."
+
+  - id: language
+    category: basics
+    icon: PAPER
+    zh:
+      title: "语言切换"
+      lines:
+        - "&7Guide 支持中文与英文,而且是&f按玩家&7各算各的。"
+        - ""
+        - "&e指令"
+        - "&8· &f/guide lang zh &8— &7只看中文"
+        - "&8· &f/guide lang en &8— &7只看英文(缺翻译回退中文)"
+        - "&8· &f/guide lang both &8— &7English / 中文 同时显示"
+        - ""
+        - "&7选择存在 &fplayer-lang.yml&7,重启后仍然有效。"
+        - "&7服务器默认值在 &fconfig.yml &7的 &flanguage.default&7。"
+        - ""
+        - "&8提示:&7知识区正文只有中文,英文模式下会看到说明图标。"
+    en:
+      title: "Switching language"
+      lines:
+        - "&7Guide speaks Chinese and English, chosen &fper player&7."
+        - ""
+        - "&eCommands"
+        - "&8· &f/guide lang zh &8— &7Chinese only"
+        - "&8· &f/guide lang en &8— &7English only (falls back to Chinese)"
+        - "&8· &f/guide lang both &8— &7show English / 中文 together"
+        - ""
+        - "&7Your choice is stored in &fplayer-lang.yml &7and survives restarts."
+        - "&7The server default is &flanguage.default &7in &fconfig.yml&7."
+        - ""
+        - "&8Note: &7knowledge body text is Chinese only; English mode shows a notice icon."
+
+  - id: commands
+    category: basics
+    icon: PAPER
+    zh:
+      title: "指令速查"
+      lines:
+        - "&e菜单与铃铛"
+        - "&8· &f/guide &8— &7打开便民菜单"
+        - "&8· &f/guide bell &8— &7领取便民铃铛"
+        - "&8· &f/guide tutorial &8— &7打开使用教程"
+        - ""
+        - "&e信息"
+        - "&8· &f/guide coords [玩家] &8— &7看坐标"
+        - "&8· &f/guide profile &8— &7看个人信息"
+        - "&8· &f/guide cleaner &8— &7清理与性能"
+        - "&8· &f/guide shop [关键词] &8— &7经验商店"
+        - "&8· &f/guide portable <类型> &8— &7发放便携道具"
+        - ""
+        - "&e知识"
+        - "&8· &f/guide knowledge &8— &7知识分区"
+        - "&8· &f/guide mc / ba / math / geography / history / element"
+        - "&8· &f/guide page <页|stop> &8— &7翻页或结束阅读"
+        - ""
+        - "&e其它"
+        - "&8· &f/guide lang <zh|en|both> &8· &f/guide reload"
+        - ""
+        - "&7完整列表见 &f/guide help&7。"
+    en:
+      title: "Command cheat sheet"
+      lines:
+        - "&eMenu and bell"
+        - "&8· &f/guide &8— &7open the Guide menu"
+        - "&8· &f/guide bell &8— &7claim the Guide Bell"
+        - "&8· &f/guide tutorial &8— &7open this tutorial"
+        - ""
+        - "&eInformation"
+        - "&8· &f/guide coords [player] &8— &7show coords"
+        - "&8· &f/guide profile &8— &7show your profile"
+        - "&8· &f/guide cleaner &8— &7cleanup and performance"
+        - "&8· &f/guide shop [keyword] &8— &7XP shop"
+        - "&8· &f/guide portable <type> &8— &7give a portable item"
+        - ""
+        - "&eKnowledge"
+        - "&8· &f/guide knowledge &8— &7knowledge sections"
+        - "&8· &f/guide mc / ba / math / geography / history / element"
+        - "&8· &f/guide page <page|stop> &8— &7turn the page or stop"
+        - ""
+        - "&eOther"
+        - "&8· &f/guide lang <zh|en|both> &8· &f/guide reload"
+        - ""
+        - "&7See &f/guide help&7 for the full list."
+
+  # ---------------------------------------------------------------- 信息与查询
+  - id: profile
+    category: info
+    icon: PLAYER_HEAD
+    zh:
+      title: "个人信息"
+      lines:
+        - "&7便民菜单第一个图标是你的头像,点开就是个人信息。"
+        - ""
+        - "&e能看到什么"
+        - "&8· &7UUID、权限组、游戏模式、当前状态"
+        - "&8· &7血量(带颜色分级)、饱食度、等级与经验百分比"
+        - "&8· &7延迟(绿/黄/金/红四档)、累计在线时长"
+        - "&8· &7首次进服时间、上次进服时间"
+        - "&8· &7金币余额(装了 Vault 经济插件才显示)"
+        - ""
+        - "&7全部是实时读取,每次打开都重新算,不会显示旧数据。"
+    en:
+      title: "Your profile"
+      lines:
+        - "&7The first icon in the Guide menu is your head; click it for your profile."
+        - ""
+        - "&eWhat it shows"
+        - "&8· &7UUID, permission group, gamemode, current status"
+        - "&8· &7Health (colour coded), food, level and XP percentage"
+        - "&8· &7Ping (green/yellow/gold/red) and total playtime"
+        - "&8· &7First join and last join time"
+        - "&8· &7Balance (only when a Vault economy plugin is installed)"
+        - ""
+        - "&7Everything is read live, so it is never stale."
+
+  - id: coords
+    category: info
+    icon: COMPASS
+    zh:
+      title: "坐标与复制"
+      lines:
+        - "&7便民菜单第二个图标是 &b我的坐标&7。"
+        - ""
+        - "&e两条路"
+        - "&8· &7悬浮看 lore:世界、精确坐标、方块坐标、区块、朝向、群系、距出生点"
+        - "&8· &7左键:关掉菜单,把整块信息发到聊天栏"
+        - ""
+        - "&e复制"
+        - "&7聊天栏里那行坐标可以 &f点击复制&7,格式是 &fX Y Z&7,"
+        - "&7粘贴到聊天或别的插件里都行。"
+        - ""
+        - "&e看别人的"
+        - "&8· &f/guide coords <玩家> &7(需要 &fguide.coords.others&7)"
+        - "&8· &7这时还会多两行对方血量与状态。"
+    en:
+      title: "Coords and copying"
+      lines:
+        - "&7The second icon in the Guide menu is &bMy Coords&7."
+        - ""
+        - "&eTwo ways to use it"
+        - "&8· &7Hover to read world, exact coords, block coords, chunk, facing, biome, spawn distance"
+        - "&8· &7Left-click to close the menu and print the whole block into chat"
+        - ""
+        - "&eCopying"
+        - "&7The coord line in chat is &fclick-to-copy&7 in the format &fX Y Z&7,"
+        - "&7so you can paste it into chat or another plugin."
+        - ""
+        - "&eLooking at someone else"
+        - "&8· &f/guide coords <player> &7(needs &fguide.coords.others&7)"
+        - "&8· &7This also adds their health and status."
+
+  - id: server
+    category: info
+    icon: KNOWLEDGE_BOOK
+    zh:
+      title: "服务器信息"
+      lines:
+        - "&7集成 &fServerInfo&7,点开是它自己的箱子菜单。"
+        - ""
+        - "&e能看到什么"
+        - "&8· &7TPS / MSPT、内存、磁盘、运行时长"
+        - "&8· &7CPU 与硬件型号、Java 版本、JVM 参数"
+        - "&8· &7世界列表、在线玩家、插件列表"
+        - ""
+        - "&7没装 ServerInfo 时这个图标会变灰,并告诉你缺什么。"
+    en:
+      title: "Server Info"
+      lines:
+        - "&7Integrates &fServerInfo&7; clicking opens its own chest menu."
+        - ""
+        - "&eWhat you can check"
+        - "&8· &7TPS / MSPT, memory, disk, uptime"
+        - "&8· &7CPU and hardware model, Java version, JVM flags"
+        - "&8· &7World list, online players, plugin list"
+        - ""
+        - "&7Without ServerInfo the icon turns grey and tells you what is missing."
+
+  - id: recipes
+    category: info
+    icon: CRAFTING_TABLE
+    zh:
+      title: "合成配方查询"
+      lines:
+        - "&7集成 &fCraftGuide&7,可以浏览全部可合成物品的配方。"
+        - ""
+        - "&8· &7按名称搜索"
+        - "&8· &7点任意物品看它的摆放方式"
+        - "&8· &7支持一次查询多个配方变种"
+        - ""
+        - "&7注意:Guide 自己管理的配方要先在 &f物品解锁区 &7解锁才能合成,"
+        - "&7这里查得到不代表合得出来。"
+    en:
+      title: "Crafting recipes"
+      lines:
+        - "&7Integrates &fCraftGuide&7 to browse every craftable item."
+        - ""
+        - "&8· &7Search by name"
+        - "&8· &7Click an item to see its layout"
+        - "&8· &7Shows every variant of a recipe"
+        - ""
+        - "&7Note: recipes managed by Guide must be unlocked in &fRecipe Unlocks &7first,"
+        - "&7so being listed here does not mean you can craft it yet."
+
+  - id: cleaner
+    category: info
+    icon: NETHER_STAR
+    zh:
+      title: "清理与性能"
+      lines:
+        - "&7集成 &fEntityCleaner&7,由 Guide 画界面、动作转成它的指令。"
+        - ""
+        - "&e能做什么"
+        - "&8· &7看 TPS、MSPT、内存、区块、实体、在线人数"
+        - "&8· &7按分类清理:掉落物 / 敌对 / 中立 / 被动 / 载具 / 展示物 / 其它"
+        - "&8· &f预览 &7先看会清掉多少,再决定要不要真清"
+        - "&8· &7自动清理、自动优化、性能报告、重载配置"
+        - "&8· &7「立即优化」卸载无人区块、合并掉落物、释放内存"
+        - ""
+        - "&7权限与冷却仍然由 EntityCleaner 判定,Guide 只是换了个入口。"
+    en:
+      title: "Cleanup and performance"
+      lines:
+        - "&7Integrates &fEntityCleaner&7; Guide draws the UI and forwards the actions as commands."
+        - ""
+        - "&eWhat it does"
+        - "&8· &7Shows TPS, MSPT, memory, chunks, entities, players"
+        - "&8· &7Per-category cleanup: drops / hostile / neutral / passive / vehicles / decor / other"
+        - "&8· &fPreview &7first to see how many entities would go"
+        - "&8· &7Auto cleanup, auto optimise, performance report, reload"
+        - "&8· &7Optimise now unloads idle chunks, merges drops and frees memory"
+        - ""
+        - "&7Permissions and cooldowns still belong to EntityCleaner."
+
+  - id: locator
+    category: info
+    icon: COMPASS
+    zh:
+      title: "结构定位"
+      lines:
+        - "&7集成 &fStructureLocator&7,按 &f维度 → 结构 → 变种 &7三级选。"
+        - ""
+        - "&8· &7覆盖主世界 / 下界 / 末地,共 &f21 &7个结构组、&f32 &7个变种"
+        - "&8· &7包括村庄、要塞、远古城市、末地城、海底神殿、林地府邸等"
+        - "&8· &7每次定位消耗 &f20 &7级经验,定位失败会退还"
+        - "&8· &7搜索半径 &f100 &7区块"
+        - ""
+        - "&7也可以直接用 &f/slocate&7。"
+    en:
+      title: "Structure locator"
+      lines:
+        - "&7Integrates &fStructureLocator&7 with three steps: &fdimension → structure → variant&7."
+        - ""
+        - "&8· &7Covers Overworld / Nether / End: &f21 &7groups, &f32 &7variants"
+        - "&8· &7Villages, strongholds, ancient cities, end cities, ocean monuments, woodland mansions"
+        - "&8· &7Costs &f20 &7levels per locate; refunded if the locate fails"
+        - "&8· &7Search radius is &f100 &7chunks"
+        - ""
+        - "&7You can also use &f/slocate &7directly."
+
+  # ---------------------------------------------------------------- 传送与家园
+  - id: tpa
+    category: travel
+    icon: ENDER_PEARL
+    zh:
+      title: "传送请求"
+      lines:
+        - "&7集成 &fSimpleTpa&7,Guide 负责界面,指令仍归它管。"
+        - ""
+        - "&e三种请求"
+        - "&8· &b请求传送到某人 &8— &7你过去"
+        - "&8· &b请求某人过来 &8— &7他过来"
+        - "&8· &b广播传送请求 &8— &7向全服发「过来」邀请"
+        - ""
+        - "&e收到的请求"
+        - "&8· &7有请求时图标会亮起并显示数量"
+        - "&8· &7点进去可以 &a接受 &7或 &c拒绝&7,也可以直接 &f/tpaccept &7/ &f/tpdeny"
+        - ""
+        - "&e返回上一地点"
+        - "&8· &f/back &7或点菜单里的「返回上一地点」"
+        - "&8· &7传送或死亡后会自动记录一个返回点"
+        - ""
+        - "&8提示:&7在设置页可以关掉「接受请求」,别人就找不到你了。"
+    en:
+      title: "Teleport requests"
+      lines:
+        - "&7Integrates &fSimpleTpa&7; Guide draws the UI, the commands stay theirs."
+        - ""
+        - "&eThree kinds of request"
+        - "&8· &bRequest teleport to someone &8— &7you go to them"
+        - "&8· &bAsk someone to come &8— &7they come to you"
+        - "&8· &bBroadcast a request &8— &7invite everyone online"
+        - ""
+        - "&eIncoming requests"
+        - "&8· &7The icon lights up and shows a count when you have requests"
+        - "&8· &7Accept with &aaccept &7or &cdeny&7, or use &f/tpaccept &7/ &f/tpdeny"
+        - ""
+        - "&eBack to last location"
+        - "&8· &f/back &7or the \"Back to last location\" button"
+        - "&8· &7A return point is saved after teleporting or dying"
+        - ""
+        - "&8Tip:&7 you can turn off \"accept requests\" in Settings to become unreachable."
+
+  - id: homes
+    category: travel
+    icon: RED_BED
+    zh:
+      title: "我的家园"
+      lines:
+        - "&7集成 &fSimpleHomes&7,列出你的家园并一键传送。"
+        - ""
+        - "&8· &7点已有家园直接传送过去"
+        - "&8· &7点最上面的「设置家园」把当前位置存成新家园"
+        - "&8· &7左键传送、右键删除(取决于服务器配置)"
+        - ""
+        - "&e对应指令"
+        - "&8· &f/home &7· &f/sethome &7· &f/delhome"
+        - ""
+        - "&7上限由 SimpleHomes 的权限决定,lore 里会写「已用 / 上限」。"
+    en:
+      title: "My homes"
+      lines:
+        - "&7Integrates &fSimpleHomes&7 to list and teleport to your homes."
+        - ""
+        - "&8· &7Click a home to teleport to it"
+        - "&8· &7Click \"Set home\" at the top to save your current position"
+        - "&8· &7Left-click teleports, right-click deletes (server config dependent)"
+        - ""
+        - "&eCommands"
+        - "&8· &f/home &7· &f/sethome &7· &f/delhome"
+        - ""
+        - "&7The limit comes from SimpleHomes permissions; the lore shows used / max."
+
+  - id: ignore
+    category: travel
+    icon: IRON_DOOR
+    zh:
+      title: "屏蔽名单"
+      lines:
+        - "&7被屏蔽的玩家无法向你发送传送请求。"
+        - ""
+        - "&8· &7在菜单里点「屏蔽名单」查看已屏蔽的人"
+        - "&8· &7点某人即可解除屏蔽"
+        - "&8· &7也可以 &f/tpaignore <玩家> &7切换"
+        - ""
+        - "&7名单为空时会显示「你没有屏蔽任何玩家」。"
+    en:
+      title: "Ignore list"
+      lines:
+        - "&7Players on your ignore list cannot send you teleport requests."
+        - ""
+        - "&8· &7Open \"Ignore list\" in the menu to see who is blocked"
+        - "&8· &7Click a player to unignore them"
+        - "&8· &7Or toggle with &f/tpaignore <player>"
+        - ""
+        - "&7An empty list shows \"You have not ignored anyone\"."
+
+  # ---------------------------------------------------------------- 经验商店
+  - id: license
+    category: shop
+    icon: NAME_TAG
+    zh:
+      title: "商店使用权限与每日开放"
+      lines:
+        - "&e第一步:买断使用权限"
+        - "&8· &7要 &f150 &7级经验,一次性,永久有效。"
+        - "&8· &7用 &f/guide shop buy &7购买,或在商店界面点购买。"
+        - "&8· &7管理员(OP 或 &fguide.shop.admin&7)自动拥有。"
+        - ""
+        - "&e第二步:每天开门才能买"
+        - "&8· &7每天按概率掷一次,默认只有 &f15% &7的日子开门。"
+        - "&8· &7关门时可以付经验解锁「今天」:基础 &f10000 &7点,"
+        - "&8· &7连续解锁会逐日涨价(默认每天 &f×1.15&7),最高 &f200000 &7点。"
+        - "&8· &7解锁只对今天有效,明天重新掷。"
+        - ""
+        - "&8用 &f/guide shop pay &7解锁今天,或 &f/guide shop quests &7看任务进度。"
+    en:
+      title: "Shop access and daily opening"
+      lines:
+        - "&eStep one: buy access"
+        - "&8· &7Costs &f150 &7levels, one-time and permanent."
+        - "&8· &7Buy with &f/guide shop buy &7or the button in the shop UI."
+        - "&8· &7Admins (OP or &fguide.shop.admin&7) have it automatically."
+        - ""
+        - "&eStep two: the shop must be open"
+        - "&8· &7Each day is rolled; by default only &f15% &7of days are open."
+        - "&8· &7When closed you can pay to unlock today: base &f10000 &7points,"
+        - "&8· &7rising daily while you keep unlocking (&f×1.15&7), capped at &f200000&7."
+        - "&8· &7An unlock only covers today; tomorrow is rolled again."
+        - ""
+        - "&8Use &f/guide shop pay &7to unlock today, or &f/guide shop quests &7for quest progress."
+
+  - id: limit
+    category: shop
+    icon: CLOCK
+    zh:
+      title: "限购与每日任务"
+      lines:
+        - "&e每日限购"
+        - "&8· &7每名玩家每天最多兑换 &f5 ~ 10 &7次(具体每天随机)。"
+        - "&8· &7剩余次数显示在商品页底部,用完了只能等明天。"
+        - ""
+        - "&e每日任务(三项)"
+        - "&8· &b挖掘方块 &8· &b行进距离 &8· &b击杀生物"
+        - "&8· &7三项目标每天重新掷,进度在商店页面实时显示。"
+        - "&8· &7三项全部完成,即使今天关门也能直接进店。"
+        - ""
+        - "&e昨日完成度 → 今日折扣"
+        - "&8· &7每完成一项,今天全场 &f-10%&7,最多 &f-30%&7。"
+        - "&8· &7这也是「今日特供」的解锁条件(默认要 3 项)。"
+    en:
+      title: "Daily limit and quests"
+      lines:
+        - "&eDaily limit"
+        - "&8· &7Each player can buy &f5 ~ 10 &7times per day (rolled daily)."
+        - "&8· &7Remaining uses are shown at the bottom of the item page."
+        - ""
+        - "&eThree daily quests"
+        - "&8· &bBreak blocks &8· &bTravel distance &8· &bKill mobs"
+        - "&8· &7Targets are rerolled daily; progress is shown in the shop UI."
+        - "&8· &7Finishing all three opens the shop even if it rolled closed."
+        - ""
+        - "&eYesterday's quests → today's discount"
+        - "&8· &7Each completed quest gives &f-10%&7 today, up to &f-30%&7."
+        - "&8· &7It also unlocks \"Today's Special\" (needs 3 by default)."
+
+  - id: pricing
+    category: shop
+    icon: EMERALD
+    zh:
+      title: "档位、价格与涨价"
+      lines:
+        - "&e八个稀有度档位"
+        - "&8· &7常见 &8/ &7常见·进阶 &8/ &7罕见 &8/ &7稀有 &8/ &7稀有·核心 &8/ &7史诗 &8/ &7顶级 &8/ &7传说"
+        - "&8· &7基准价 &f600 &7/ &f1500 &7/ &f3000 &7/ &f5000 &7/ &f8000 &7/ &f11000 &7/ &f13500 &7/ &f15000 &7点"
+        - "&8· &7单次兑换数量 &f8 &7/ &f4 &7/ &f2 &7/ &f1 &7…"
+        - ""
+        - "&e单件涨价"
+        - "&8· &7同一件商品每兑换一次就涨价(默认 &f+10%&7),最高 &f3 &7倍。"
+        - "&8· &7价格每 &f24 &7小时回到基准价。"
+        - ""
+        - "&e全场通胀"
+        - "&8· &7累计每兑换 &f50 &7次,全场基准价 &f+1%&7。"
+        - "&8· &7封顶 &f+30%&7,管理员不吃这个惩罚。"
+        - ""
+        - "&e今日特供"
+        - "&8· &7每天按日期固定抽一件打折商品,四成概率是附魔书。"
+    en:
+      title: "Tiers, prices and inflation"
+      lines:
+        - "&eEight rarity tiers"
+        - "&8· &7Common &8/ &7Common+ &8/ &7Uncommon &8/ &7Rare &8/ &7Rare Core &8/ &7Epic &8/ &7Top Tier &8/ &7Legendary"
+        - "&8· &7Base prices &f600 &7/ &f1500 &7/ &f3000 &7/ &f5000 &7/ &f8000 &7/ &f11000 &7/ &f13500 &7/ &f15000 &7points"
+        - "&8· &7Amounts per purchase &f8 &7/ &f4 &7/ &f2 &7/ &f1 &7…"
+        - ""
+        - "&ePer-item price growth"
+        - "&8· &7Each purchase of the same item raises its price (default &f+10%&7), capped at &f3x&7."
+        - "&8· &7Prices return to base every &f24 &7hours."
+        - ""
+        - "&eGlobal inflation"
+        - "&8· &7Every &f50 &7total purchases raise all base prices by &f1%&7."
+        - "&8· &7Capped at &f+30%&7; admins are exempt."
+        - ""
+        - "&eToday's Special"
+        - "&8· &7A discounted item rolled from the date; 40% of the time it is an enchanted book."
+
+  - id: gate
+    category: shop
+    icon: BARRIER
+    zh:
+      title: "进度门:维度、群系与分数"
+      lines:
+        - "&7光有钱也买不到所有东西,还得真的去过、待够。"
+        - ""
+        - "&e维度门"
+        - "&8· &7没去过 &f下界 &7就买不到下界物品。"
+        - "&8· &7没去过 &f末地 &7就买不到末地物品。"
+        - ""
+        - "&e群系时长门"
+        - "&8· &f下界 &7与 &f末地 &7物品:该维度群系待满 &f2 &7小时"
+        - "&8· &f海洋 &7物品:海洋群系待满 &f3 &7小时"
+        - "&8· &f深暗 &7物品:深暗群系待满 &f1 &7小时"
+        - ""
+        - "&e分数与时长门"
+        - "&8· &7每档商品还有「累计在线时长」和「死亡界面分数」门槛。"
+        - "&8· &7没达标的商品会标红,并写明还差多少。"
+        - ""
+        - "&8管理员无视以上全部限制。"
+    en:
+      title: "Progress gates: dimensions, biomes, score"
+      lines:
+        - "&7You cannot buy everything with XP alone; you also have to have been there."
+        - ""
+        - "&eDimension gates"
+        - "&8· &7No visit to &fthe Nether&7, no Nether items."
+        - "&8· &7No visit to &fthe End&7, no End items."
+        - ""
+        - "&eBiome time gates"
+        - "&8· &fNether &7and &fEnd &7items: &f2 &7hours in that biome"
+        - "&8· &fOcean &7items: &f3 &7hours in ocean biomes"
+        - "&8· &fDeep Dark &7items: &f1 &7hour in the deep dark"
+        - ""
+        - "&ePlaytime and score gates"
+        - "&8· &7Higher tiers also require total playtime and a death-screen score."
+        - "&8· &7Locked items are marked red with the exact remaining amount."
+        - ""
+        - "&8Admins bypass every gate above."
+
+  - id: admin
+    category: shop
+    icon: NETHER_STAR
+    zh:
+      title: "管理员特权"
+      lines:
+        - "&7管理员 = OP 或拥有 &fguide.shop.admin&7。"
+        - ""
+        - "&8· &a创造模式 &8» &7直接免费拿,不扣经验、不计限购"
+        - "&8· &e生存模式 &8» &7价格减半"
+        - "&8· &7无视:使用权限、每日开关、限购、任务门槛、维度/群系/时长/分数门、全场通胀"
+        - ""
+        - "&7其它管理开关"
+        - "&8· &f/guide portable <类型> [玩家] [数量] &8— &7发放便携道具"
+        - "&8· &f/guide reload &8— &7重载配置"
+        - "&8· &7物品解锁区对管理员直接放行"
+    en:
+      title: "Admin perks"
+      lines:
+        - "&7Admin = OP or anyone with &fguide.shop.admin&7."
+        - ""
+        - "&8· &aCreative &8» &7items are free, no XP, no daily limit"
+        - "&8· &eSurvival &8» &7half price"
+        - "&8· &7Ignores access licence, daily open state, daily limit, quests, dimension/biome/playtime/score gates and inflation"
+        - ""
+        - "&7Other admin switches"
+        - "&8· &f/guide portable <type> [player] [count] &8— &7give portable items"
+        - "&8· &f/guide reload &8— &7reload the config"
+        - "&8· &7Recipe unlocks are free for admins"
+
+  # ---------------------------------------------------------------- 便携道具
+  - id: crafting
+    category: portable
+    icon: CRAFTING_TABLE
+    zh:
+      title: "便携工作台"
+      lines:
+        - "&7黄色头颅。右键空气或方块,直接开一个原版工作台界面。"
+        - ""
+        - "&e配方(3×3)"
+        - "&8· &7紫水晶碎片 &8/ &7钻石 &8/ &7紫水晶碎片"
+        - "&8· &7铁锭 &8/ &7工作台 &8/ &7铁锭"
+        - "&8· &7紫水晶碎片 &8/ &7钻石 &8/ &7紫水晶碎片"
+        - ""
+        - "&7工作台本身会被消耗掉,但出来的东西是正常合成的。"
+    en:
+      title: "Portable crafting table"
+      lines:
+        - "&7A yellow head. Right-click air or a block to open a vanilla crafting table."
+        - ""
+        - "&eRecipe (3x3)"
+        - "&8· &7Amethyst shard &8/ &7diamond &8/ &7amethyst shard"
+        - "&8· &7Iron ingot &8/ &7crafting table &8/ &7iron ingot"
+        - "&8· &7Amethyst shard &8/ &7diamond &8/ &7amethyst shard"
+        - ""
+        - "&7The table itself is consumed, but the crafting inside is fully normal."
+
+  - id: trash
+    category: portable
+    icon: TRIPWIRE_HOOK
+    zh:
+      title: "垃圾桶"
+      lines:
+        - "&7灰色头颅。右键打开一个 27 格的垃圾桶。"
+        - ""
+        - "&8· &7丢进去的东西 &c关闭界面就销毁&7,不会留到下次。"
+        - "&8· &7适合清背包,别拿来当仓库。"
+        - ""
+        - "&e配方(3×3)"
+        - "&8· &7铁锭 &8/ &7铁锭 &8/ &7铁锭"
+        - "&8· &7铁锭 &8/ &7岩浆桶 &8/ &7铁锭"
+        - "&8· &7铁锭 &8/ &7铁锭 &8/ &7铁锭"
+    en:
+      title: "Trash can"
+      lines:
+        - "&7A grey head. Right-click to open a 27-slot trash can."
+        - ""
+        - "&8· &7Anything inside is &cdestroyed when you close it&7."
+        - "&8· &7Great for clearing your inventory, never for storage."
+        - ""
+        - "&eRecipe (3x3)"
+        - "&8· &7Iron ingot &8/ &7iron ingot &8/ &7iron ingot"
+        - "&8· &7Iron ingot &8/ &7lava bucket &8/ &7iron ingot"
+        - "&8· &7Iron ingot &8/ &7iron ingot &8/ &7iron ingot"
+
+  - id: ender
+    category: portable
+    icon: ENDER_CHEST
+    zh:
+      title: "便携末影箱"
+      lines:
+        - "&7青色头颅。右键打开的是&f你真正的末影箱&7。"
+        - ""
+        - "&8· &7与原版末影箱&f共用同一份存储&7,东西是同一批。"
+        - "&8· &7所以在家里放东西,出门用头颅就能取。"
+        - ""
+        - "&e配方(3×3)"
+        - "&8· &7末影珍珠 &8/ &7紫水晶碎片 &8/ &7末影珍珠"
+        - "&8· &7钻石 &8/ &7末影箱 &8/ &7钻石"
+        - "&8· &7末影珍珠 &8/ &7紫水晶碎片 &8/ &7末影珍珠"
+    en:
+      title: "Portable ender chest"
+      lines:
+        - "&7A cyan head. Right-click to open &fyour real ender chest&7."
+        - ""
+        - "&8· &7Shares storage with the vanilla ender chest &8— &7same items."
+        - "&8· &7Store at home, retrieve anywhere with the head."
+        - ""
+        - "&eRecipe (3x3)"
+        - "&8· &7Ender pearl &8/ &7amethyst shard &8/ &7ender pearl"
+        - "&8· &7Diamond &8/ &7ender chest &8/ &7diamond"
+        - "&8· &7Ender pearl &8/ &7amethyst shard &8/ &7ender pearl"
+
+  - id: backpacks
+    category: portable
+    icon: CHEST
+    zh:
+      title: "四档背包"
+      lines:
+        - "&7全部是金色头颅,右键空气或方块打开。"
+        - ""
+        - "&8· &6小背包 &8— &f18 &7格(9×2)"
+        - "&8· &6中背包 &8— &f27 &7格(9×3)"
+        - "&8· &6大背包 &8— &f36 &7格(9×4)"
+        - "&8· &6特大背包 &8— &f54 &7格(9×6)"
+        - ""
+        - "&e小背包配方(基础款)"
+        - "&8· &7线 &8/ &7皮革 &8/ &7线"
+        - "&8· &7线 &8/ &7箱子 &8/ &7线"
+        - "&8· &7皮革 &8/ &7皮革 &8/ &7皮革"
+        - ""
+        - "&7往上每一级都是「上一级背包放中心 + 更贵的材料」。"
+        - "&8· &7中:紫水晶碎片 + 皮革"
+        - "&8· &7大:钻石 + 皮革"
+        - "&8· &7特大:下界合金锭 + 钻石 + 皮革"
+        - ""
+        - "&8配方要先在「物品解锁区」花经验解锁才能合。"
+    en:
+      title: "Four backpack tiers"
+      lines:
+        - "&7All are golden heads; right-click air or a block to open."
+        - ""
+        - "&8· &6Small &8— &f18 &7slots (9x2)"
+        - "&8· &6Medium &8— &f27 &7slots (9x3)"
+        - "&8· &6Large &8— &f36 &7slots (9x4)"
+        - "&8· &6Extra Large &8— &f54 &7slots (9x6)"
+        - ""
+        - "&eSmall backpack recipe (the base tier)"
+        - "&8· &7String &8/ &7leather &8/ &7string"
+        - "&8· &7String &8/ &7chest &8/ &7string"
+        - "&8· &7Leather &8/ &7leather &8/ &7leather"
+        - ""
+        - "&7Each higher tier puts the previous backpack in the centre plus better materials."
+        - "&8· &7Medium: amethyst shards + leather"
+        - "&8· &7Large: diamonds + leather"
+        - "&8· &7Extra Large: netherite ingots + diamonds + leather"
+        - ""
+        - "&8Recipes must be unlocked in \"Recipe Unlocks\" first."
+
+  - id: backpack-name
+    category: portable
+    icon: NAME_TAG
+    zh:
+      title: "背包命名与升级"
+      lines:
+        - "&e第一次打开要命名"
+        - "&8· &7第一次右键背包,会要求你在 &f聊天栏 &7输入名字。"
+        - "&8· &7直接打字发送即可;输入 &f取消 &7可放弃命名。"
+        - "&8· &7超过 &f60 &7秒没输入会自动取消,重新右键即可。"
+        - "&8· &7名字最长 &f24 &7个字符,颜色代码与尖括号会被清掉。"
+        - ""
+        - "&e升级会继承什么"
+        - "&8· &7把小背包放中心合成中背包时:"
+        - "&8· &7内容物&f全部迁移&7到新背包,不会掉。"
+        - "&8· &7名字也&f原地继承&7,不用重新起。"
+        - ""
+        - "&e防复制"
+        - "&8· &7每次打开都会换一个新的内部 ID,旧 ID 立即失效。"
+        - "&8· &7同一个背包不能同时被两个人打开。"
+    en:
+      title: "Naming and upgrading backpacks"
+      lines:
+        - "&eNaming on first open"
+        - "&8· &7The first right-click asks you to type a name in &fchat&7."
+        - "&8· &7Just type and send; type &fcancel &7to skip."
+        - "&8· &7It cancels itself after &f60 &7seconds; right-click again to retry."
+        - "&8· &7Names are capped at &f24 &7characters; colour codes and angle brackets are stripped."
+        - ""
+        - "&eWhat upgrading keeps"
+        - "&8· &7Craft the next tier with the old backpack in the centre:"
+        - "&8· &7All contents are &fmigrated&7 to the new backpack."
+        - "&8· &7The name is &finherited&7 automatically."
+        - ""
+        - "&eAnti-duplication"
+        - "&8· &7Every open reissues the internal id; the old id dies immediately."
+        - "&8· &7The same backpack cannot be open in two places at once."
+
+  - id: storage
+    category: portable
+    icon: BARRIER
+    zh:
+      title: "禁止共享存储"
+      lines:
+        - "&7背包和便携道具都&c不能放进容器&7,防止用箱子/末影箱刷物品。"
+        - ""
+        - "&8· &7把铃铛、工作台、垃圾桶、末影箱、背包放进箱子会被拦下。"
+        - "&8· &7放进另一个背包也会被拦下。"
+        - "&8· &7铃铛本身还与玩家绑定,别人捡到也用不了。"
+        - ""
+        - "&7这是服务器保护机制,不是 bug,别当成漏洞去试。"
+    en:
+      title: "No shared storage"
+      lines:
+        - "&7Backpacks and portable items &ccannot go into containers&7, which prevents duping via chests or ender chests."
+        - ""
+        - "&8· &7The bell, table, trash can, ender chest and backpacks are blocked from chests."
+        - "&8· &7They are also blocked from other backpacks."
+        - "&8· &7The bell is bound to you; nobody else can use it."
+        - ""
+        - "&7This is a protection mechanic, not a bug. Please do not try to break it."
+
+  # ---------------------------------------------------------------- 配方解锁
+  - id: unlock
+    category: unlock
+    icon: EXPERIENCE_BOTTLE
+    zh:
+      title: "配方解锁区"
+      lines:
+        - "&7Guide 管理的配方(7 个便携道具)默认&c合不出来&7,要先解锁。"
+        - ""
+        - "&8· &7每个配方 &f30 &7级经验,解锁后&f永久有效&7。"
+        - "&8· &7在便民菜单点「物品解锁」进入,7 个条目一屏。"
+        - "&8· &7已解锁的会显示「已解锁 / 可以直接合成」。"
+        - "&8· &7没解锁的会告诉你还差多少级。"
+        - ""
+        - "&e为什么要有这一层"
+        - "&8· &7避免新玩家用便携道具绕过正常进度。"
+        - ""
+        - "&8管理员(OP 或 &fguide.unlock.admin&7)不受限制,直接可合。"
+    en:
+      title: "Recipe unlock area"
+      lines:
+        - "&7Recipes managed by Guide (the 7 portable items) &ccannot be crafted&7 until unlocked."
+        - ""
+        - "&8· &7Each recipe costs &f30 &7levels and is &fpermanently&7 unlocked."
+        - "&8· &7Open \"Recipe Unlocks\" in the Guide menu; 7 entries per screen."
+        - "&8· &7Unlocked ones say \"Unlocked / you can craft it now\"."
+        - "&8· &7Locked ones tell you how many levels you are missing."
+        - ""
+        - "&eWhy this layer exists"
+        - "&8· &7So new players cannot skip normal progression with portable items."
+        - ""
+        - "&8Admins (OP or &fguide.unlock.admin&7) skip this entirely."
+
+  # ---------------------------------------------------------------- 知识分区
+  - id: knowledge
+    category: knowledge
+    icon: BOOKSHELF
+    zh:
+      title: "知识分区"
+      lines:
+        - "&7便民菜单里的 &b知识分区 &7分两大类。"
+        - ""
+        - "&e游戏知识"
+        - "&8· &7Minecraft 攻略:从第一天活下来到通关末地"
+        - "&8· &7蔚蓝档案:世界观、学院、剧情、角色"
+        - ""
+        - "&e现实知识"
+        - "&8· &7元素周期表:118 种元素,原子序数、熔点、发现者、背后的故事"
+        - "&8· &7数学公式与经典题型:小学 / 初中 / 高中"
+        - "&8· &7地理:基础知识与全部可计算公式"
+        - "&8· &7世界历史与中国历史"
+        - ""
+        - "&e怎么读"
+        - "&8· &7正文在 &f聊天栏逐页 &7显示,点消息里的按钮或 &f/guide page &7翻页。"
+        - "&8· &7也可以用指令直接查:&f/guide mc &7/ &f/guide ba &7/ &f/guide element <序数> 等。"
+        - ""
+        - "&8提示:知识库正文约 27 万字,只有中文;英文模式下页面上会有说明。"
+    en:
+      title: "Knowledge section"
+      lines:
+        - "&7The &bKnowledge &7entry in the Guide menu has two big halves."
+        - ""
+        - "&eGame knowledge"
+        - "&8· &7Minecraft guides: from surviving day one to beating the End"
+        - "&8· &7Blue Archive: worldbuilding, academies, story, characters"
+        - ""
+        - "&eReal-world knowledge"
+        - "&8· &7Periodic table: 118 elements with atomic number, melting point, discoverer and their story"
+        - "&8· &7Math formulas and classic problems: primary / middle / high school"
+        - "&8· &7Geography: core facts and every computable formula"
+        - "&8· &7World history and Chinese history"
+        - ""
+        - "&eHow to read it"
+        - "&8· &7Body text is paged into &fchat&7; click the buttons or use &f/guide page&7."
+        - "&8· &7You can also query directly: &f/guide mc&7 / &f/guide ba&7 / &f/guide element <number>&7."
+        - ""
+        - "&8Note: the knowledge base is about 270,000 characters and Chinese only; English mode shows a notice."
+
+  # ---------------------------------------------------------------- 特殊机制
+  - id: furnace
+    category: special
+    icon: FURNACE
+    zh:
+      title: "腐肉烧成皮革"
+      lines:
+        - "&7腐肉不再只能扔,现在可以放进&f熔炉&7烧成&f皮革&7。"
+        - ""
+        - "&e怎么用"
+        - "&8· &7把腐肉放进熔炉上格,下面放燃料。"
+        - "&8· &7每个烧 &f10 &7秒(200 tick),给 &f0.35 &7点经验。"
+        - "&8· &7和正常烧炼一样,漏斗与熔炉都认这条配方。"
+        - ""
+        - "&e为什么要这么做"
+        - "&8· &7僵尸掉一堆腐肉,皮革又要去杀牛,这条配方把两者打通。"
+        - ""
+        - "&e怎么关"
+        - "&8· &7管理员在「管理员区域」里一键关闭。"
+        - "&8· &7或把 &fconfig.yml &7的 &ffurnace.rotten-flesh-leather &7改成 &ffalse&7,再 &f/guide reload&7。"
+    en:
+      title: "Rotten flesh into leather"
+      lines:
+        - "&7Rotten flesh is no longer junk: smelt it in a &ffurnace &7to get &fleather&7."
+        - ""
+        - "&eHow to use it"
+        - "&8· &7Put rotten flesh in the top slot and fuel below."
+        - "&8· &7Each item takes &f10 &7seconds (200 ticks) and gives &f0.35 &7XP."
+        - "&8· &7Hoppers and furnaces treat it like any normal recipe."
+        - ""
+        - "&eWhy"
+        - "&8· &7Zombies drop piles of rotten flesh while leather needs cows; this bridges them."
+        - ""
+        - "&eHow to turn it off"
+        - "&8· &7Admins can flip it in the Admin Area."
+        - "&8· &7Or set &ffurnace.rotten-flesh-leather &7to &ffalse &7in &fconfig.yml &7and run &f/guide reload&7."
+
+  - id: admin-area
+    category: special
+    icon: COMMAND_BLOCK
+    zh:
+      title: "管理员区域"
+      lines:
+        - "&7便民菜单里的「管理员区域」只有 &fguide.admin &7能进(默认 OP)。"
+        - "&c普通玩家点进去只会看到「您无相关权限」。"
+        - ""
+        - "&e能调什么(共 51 项,分两页)"
+        - "&8· &6腐肉烧成皮革 &8— &7熔炉配方"
+        - "&8· &6便携道具总开关 &8— &7关掉后所有便携道具失效"
+        - "&8· &6便携道具配方 &8— &7是否注册合成配方"
+        - "&8· &6配方解锁门槛 &8— &7关掉后不用花经验解锁"
+        - "&8· &6商店每日任务 &8— &7关掉后不做任务也能进店"
+        - "&8· &6界面音效 &8— &7菜单打开与点击的提示音"
+        - ""
+        - "&8· &7还有价格、限购、任务、进度门、知识每页行数等"
+        - ""
+        - "&e怎么操作"
+        - "&8· &a左键 &7开关取反 / 数值 +1 档"
+        - "&8· &c右键 &7数值 -1 档"
+        - "&8· &eShift+左键 &7恢复默认值"
+        - "&8· &7改动写进 &fconfig.yml&7,立即生效,重启后保留。"
+        - "&8· &7界面里还有「重载全部配置」,等于 &f/guide reload&7。"
+        - ""
+        - "&8对应指令:&f/guide admin"
+    en:
+      title: "Admin Area"
+      lines:
+        - "&7The Admin Area in the Guide menu is limited to &fguide.admin &7(OP by default)."
+        - "&cRegular players only see the no-access message."
+        - ""
+        - "&eWhat you can tune (51 entries, two pages)"
+        - "&8· &6Rotten flesh to leather &8— &7the furnace recipe"
+        - "&8· &6Portable items master switch &8— &7off disables every portable item"
+        - "&8· &6Portable recipes &8— &7whether the crafting recipes are registered"
+        - "&8· &6Recipe unlock gate &8— &7off means no XP needed to unlock"
+        - "&8· &6Shop daily quests &8— &7off means the shop needs no quests"
+        - "&8· &6Interface sounds &8— &7menu open and click sounds"
+        - ""
+        - "&8· &7Plus pricing, limits, quests, gates and knowledge page size"
+        - ""
+        - "&eControls"
+        - "&8· &aLeft-click &7toggles or raises by one step"
+        - "&8· &cRight-click &7lowers by one step"
+        - "&8· &eShift+left-click &7restores the default"
+        - "&8· &7Changes are written straight into &fconfig.yml&7 and apply immediately."
+        - "&8· &7There is also a reload button, equal to &f/guide reload&7."
+        - ""
+        - "&8Command: &f/guide admin"

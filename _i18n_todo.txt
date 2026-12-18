@@ -1,0 +1,187 @@
+﻿# Guide 尚未翻译的文本(148 条;剩下的都是命令别名、知识库数据值、控制台日志,不需要翻)
+## BellItem.java  (4 条)
+  特殊 NBT
+  这是本插件的铃铛
+  这个玩家的
+  &amp;7手持此铃铛...
+
+## BellListener.java  (3 条)
+  对着空气右键没反应、对着方块右键却能用
+  放进
+  点在容器格子上
+
+## CleanerHook.java  (1 条)
+  EntityCleaner 性能快照
+
+## CraftGuideHook.java  (2 条)
+  CraftGuide 菜单
+  CraftGuide 菜单(兜底路径)
+
+## GuideCommand.java  (35 条)
+  铃铛
+  坐标
+  知识
+  游戏
+  攻略
+  蔚蓝档案
+  档案
+  元素
+  历史
+  数学
+  公式
+  地理
+  家园
+  清理
+  优化
+  商店
+  兑换
+  便携
+  随身
+  语言
+  翻页
+  购买
+  权限
+  解锁
+  性能
+  内存
+  释放
+  分类
+  预览
+  中国
+  世界
+  结束
+  小学
+  初中
+  高中
+
+## GuidePlugin.java  (9 条)
+   已启用。
+  集成状态 —— ServerInfo: 
+   / 资源优化: 
+  可用
+  需更新 EntityCleaner
+  玩家可用 /guide bell 领取便民铃铛,手持右键打开菜单。
+  已连接
+  无法注册 /guide 指令,请检查 plugin.yml。
+  Guide 已卸载。
+
+## KnowledgeLoader.java  (22 条)
+  知识库已载入:元素 
+   个,中国史 
+   条,世界史 
+   条,数学 
+   节,地理 
+   节,Minecraft 
+   条,蔚蓝档案 
+   条。
+  元素数据 
+   为空或格式不正确。
+  解析元素数据失败: 
+  历史数据 
+  解析历史条目失败: 
+  数学数据 
+  解析数学条目失败: 
+  地理数据 
+  解析地理条目失败: 
+  游戏数据 
+  解析游戏条目失败: 
+  找不到知识数据文件: 
+  读取 
+   失败: 
+
+## KnowledgeMenu.java  (34 条)
+  小学
+  初中
+  高中
+  基础
+  农业
+  矿物冶炼
+  装备
+  附魔酿造
+  生物
+  村民交易
+  指令
+  世界探索
+  世界观
+  术语
+  组织
+  学院
+  主线剧情
+  活动剧情
+  角色
+  先秦
+  秦汉
+  魏晋南北朝
+  隋唐
+  宋辽夏金元
+  明清
+  近现代
+  古代文明
+  古典时代
+  中世纪
+  文艺复兴与大航海
+  近代革命
+  工业时代
+  世界大战
+  当代世界
+
+## Lang.java  (8 条)
+  读取内置 lang.yml 失败: 
+  语言词典已载入:en_us 
+   条,默认模式 
+  保存 player-lang.yml 失败: 
+  中文
+  简体
+  英文
+  双语
+
+## MenuListener.java  (1 条)
+  处理便民菜单点击时出错: 
+
+## PluginHook.java  (2 条)
+  调用 
+   失败: 
+
+## PortableManager.java  (5 条)
+  无法创建数据目录,背包内容不会保存。
+  便携背包已载入:
+   个有内容的背包。
+  保存 backpacks.yml 失败: 
+  取消
+
+## PortableRecipe.java  (3 条)
+  已注册配方: 
+  注册 
+   配方失败: 
+
+## PortableUnlock.java  (2 条)
+  无法创建数据目录,配方解锁状态不会保存。
+  保存 recipe-unlocks.yml 失败: 
+
+## ShopCatalog.java  (5 条)
+  经验商店目录已载入:
+   件商品,
+   个分类,
+   个稀有度档位。
+  shop.tiers 没有配置,使用内置兜底档位。
+
+## ShopData.java  (5 条)
+  无法创建数据目录,商店数据不会保存。
+  保存 shop-data.yml 失败: 
+  经验商店 
+   的开放状态:
+  (开放概率 
+
+## ShopProgress.java  (2 条)
+  无法创建数据目录,玩家进度不会保存。
+  保存 shop-progress.yml 失败: 
+
+## ShopService.java  (2 条)
+  &c今天商店未开放。支付 &f{} &c点经验可用 &f/guide shop pay &c解锁今天,
+  或完成每日任务(&f/guide shop quests&c)。
+
+## Text.java  (3 条)
+  点击复制到剪贴板
+  &amp;7所在世界
+  &7你好 {name}
+

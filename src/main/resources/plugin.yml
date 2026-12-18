@@ -1,0 +1,90 @@
+name: Guide
+version: 1.0.0
+main: com.minecraftwork.guide.GuidePlugin
+api-version: '1.20'
+author: MinecraftWork
+description: 便民菜单 - /guide 获取特殊铃铛,右键打开集成菜单(服务器信息 / 合成配方 / 个人坐标与信息 / 游戏知识 / 现实知识 / 清理与性能 / 结构定位)
+website: https://papermc.io
+folia-supported: false
+
+# 软依赖:装了才集成对应菜单,没装也不影响本插件启动
+softdepend: [ServerInfo, CraftGuide, SimpleTpa, SimpleHomes, EntityCleaner, StructureLocator, SkyLands]
+
+commands:
+  guide:
+    description: 便民菜单主指令(获取铃铛 / 打开菜单 / 查看坐标)
+    usage: /guide help
+    aliases: [g, bianmin, menu, cd]
+    permission-message: §c你没有权限使用该指令。
+
+permissions:
+  guide.*:
+    description: Guide 全部权限
+    default: op
+    children:
+      guide.use: true
+      guide.menu: true
+      guide.bell: true
+      guide.bell.others: true
+      guide.coords: true
+      guide.coords.others: true
+      guide.knowledge: true
+      guide.tpa: true
+      guide.homes: true
+      guide.cleaner: true
+      guide.shop: true
+      guide.reload: true
+  guide.use:
+    description: 允许使用 /guide 主指令与基础帮助
+    default: true
+  guide.menu:
+    description: 允许打开便民菜单(含右键铃铛)
+    default: true
+  guide.bell:
+    description: 允许使用 /guide bell 领取便民铃铛
+    default: true
+  guide.bell.others:
+    description: 允许给其他玩家发放便民铃铛
+    default: op
+  guide.coords:
+    description: 查看自己的坐标与个人信息
+    default: true
+  guide.coords.others:
+    description: 查看其他玩家的坐标与个人信息
+    default: op
+  guide.knowledge:
+    description: 访问知识分区(游戏知识:MC攻略/蔚蓝档案;现实知识:元素周期表/数学/地理/世界历史)
+    default: true
+  guide.tutorial:
+    description: 访问使用教程区(Guide 全部机制与物品的说明)
+    default: true
+  guide.admin:
+    description: 访问管理员区域(实时开关 Guide 的部分机制)
+    default: op
+  guide.tpa:
+    description: 使用传送菜单(集成 SimpleTpa:请求传送/接受/返回/屏蔽)
+    default: true
+  guide.homes:
+    description: 使用家园菜单(集成 SimpleHomes:列出/传送/设置/删除家园)
+    default: true
+  guide.cleaner:
+    description: 使用清理与性能菜单(集成 EntityCleaner:TPS/内存/实体监控、清理、资源优化)
+    default: true
+  guide.shop:
+    description: 使用经验商店(用经验点兑换原版生存可获得的物品)
+    default: true
+  guide.shop.admin:
+    description: 经验商店管理员(创造模式免费直接拿,生存模式价格减半)
+    default: op
+  guide.portable:
+    description: 使用便携道具(工作台 / 垃圾桶 / 背包)
+    default: true
+  guide.portable.admin:
+    description: 发放便携道具(/guide portable ...)
+    default: op
+  guide.unlock.admin:
+    description: 配方解锁管理员(无视解锁限制)
+    default: op
+  guide.reload:
+    description: 重载插件配置
+    default: op
